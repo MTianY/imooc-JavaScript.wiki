@@ -723,5 +723,103 @@ arrayObject.sort(方法函数)
 myArray.sort(sortMethod);
 ```
 
+### 七.浏览器对象
+
+##### 1.Window 对象
+
+window 对象是 BOM 的核心, window 对象指当前的浏览器窗口.
+
+![](http://img.mukewang.com/535483720001a54506670563.jpg)
+
+##### 2.JavaScript 计时器
+
+**类型**
+
+- 一次性计时器
+    - 仅在指定的延迟时间之后触发一次. 
+- 间隔性触发计时器
+    - 每隔一定的时间间隔就触发一次.
+
+**计时器方法**
+
+![](http://img.mukewang.com/56976e1700014fc504090143.jpg)    
+
+##### 3.计时器 `setInterval()`
+
+每隔指定的时间执行代码
+
+```js
+// 交互时间单位: ms
+setInterval(代码,交互时间);
+```
+
+- 返回值
+    - 一个可以传递给 clearInterval() 从而取消对"代码"的周期性执行的值.
+
+**调用函数格式**
+
+```js
+// clock()为一个函数
+setInterval("clock()", 1000);
+或
+setInterval(clock, 1000);
+``` 
+
+##### 4.取消计时器 `clearInterval()`
+
+取消由 `setInterval()`设置的交互时间.
+
+```js
+// id_of_setInterval 由 setInterval()方法返回的 ID 值
+clearInterval(id_of_setInterval);
+```
+
+##### 5.计时器 `setTimeOut()`
+
+仅执行一次.
+
+```js
+setTimeout(代码,延迟时间);
+```
+
+##### 6.取消计时器 `clearTimeout()`
+
+```js
+clearTimeout(id_of_setTimeout);
+```
+
+##### 7.History 对象
+
+记录了用户曾经浏览过的页面(url),并可以实现浏览器前进与后退相似的导航功能.
+
+```js
+// window 可以省略
+window.history.[属性|方法]
+```
+
+**History 对象属性**
+
+- length
+    - 返回浏览器历史列表中的 url 数量
+
+- History 对象方法
+    - back() : 加载 history 列表中的前一个 url
+    - forward() : 加载 history 列表中的下一个 url
+    - go() : 加载 history 列表中的某个具体的页面
+
+##### 8.返回前一个浏览的页面
+
+`back()`  方法,加载 history 列表中的前一个 url.
+
+```js
+window.history.back();
+```
+
+相当于如下代码
+
+```js
+window.history.go(-1);
+```
+
 
 
