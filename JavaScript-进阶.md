@@ -821,5 +821,183 @@ window.history.back();
 window.history.go(-1);
 ```
 
+##### 9.返回下一个浏览的页面
+
+`forward()`,加载 history 列表中的下一个 URL. 等同如下:
+
+```js
+window.history.go(1);
+```
+
+##### 10.返回浏览历史中的其他页面
+
+`go()`方法,根据当前所处的页面,加载 history 列表中的某个具体的页面.
+
+```js
+window.history.go(number);
+```
+
+##### 11.`Location`对象
+
+location 用来获取或设置窗体的 URL, 并且可以用来解析 URL.
+
+```js
+location.[属性|方法]
+```
+
+**location 对象属性图示**
+
+![](http://img.mukewang.com/53605c5a0001b26909900216.jpg)
+
+**location 对象属性:**
+
+![](http://img.mukewang.com/5354b1d00001c4ec06220271.jpg)
+
+**location 对象方法**
+
+![](http://img.mukewang.com/5354b1eb00016a2405170126.jpg)
+
+##### 12.`Navigator`对象
+
+`Navigator`对象包含有关浏览器的信息,通常用于检测浏览器的操作系统的版本.
+
+**对象属性**
+
+![](http://img.mukewang.com/5354cff70001428b06880190.jpg)
+
+**查看浏览器的名称和版本**
+
+```html
+<script type="text/javascript">
+    var browser = navigator.appName;
+    var b_version = navigator.appVersion;
+    document.write("Browser name" + browser);
+    document.write("<br>");
+    document.write("Browser version"+b_version);
+</script>
+```
+
+##### 13.`userAgent`
+
+返回用户代理头的字符串表示(就是包括浏览器版本信息等的字符串)
+
+```js
+navigator.userAgent
+```
+
+![](http://img.mukewang.com/535a3a4a0001e03f06870189.jpg)
+
+**使用 userAgent 判断使用的是什么浏览器**
+
+```html
+function validB(){ 
+  var u_agent = navigator.userAgent; 
+  var B_name="Failed to identify the browser"; 
+  if(u_agent.indexOf("Firefox")>-1){ 
+      B_name="Firefox"; 
+  }else if(u_agent.indexOf("Chrome")>-1){ 
+      B_name="Chrome"; 
+  }else if(u_agent.indexOf("MSIE")>-1&&u_agent.indexOf("Trident")>-1){ 
+      B_name="IE(8-10)";  
+  }
+    document.write("B_name:"+B_name+"<br>");
+    document.write("u_agent:"+u_agent+"<br>"); 
+}
+```
+
+##### 14.`screen`对象
+
+`screen`对象用于获取用户的屏幕信息.
+
+```js
+window.screen.属性
+```
+
+**对象属性**
+
+![](http://img.mukewang.com/5354d2810001a47706210213.jpg)
+
+##### 15.屏幕分辨率的高和宽
+
+`window.screen`对象包含有关用户屏幕的信息.
+
+- `screen.height`返回屏幕分辨率的高
+- `screen.width`返回屏幕分辨率的宽
+
+**注意**
+
+- 单位: 像素
+- `window.screen` 对象在编写时可以不使用 window 这个前缀.
+
+**获取屏幕的高和宽代码:**
+
+```html
+<script type="text/javascript">
+    document.write("屏幕宽度:" +screen.width + "px<br />");
+    document.write("屏幕高度:" + screen.height + "px<br />");
+</script>
+```
+
+##### 16.屏幕可用高和宽度
+
+- `screen.availWidth` 属性返回访问者屏幕的宽度,以**像素**计,减去界面特性,比如任务栏.
+- `screen.availHeigth` 属性返回访问者屏幕的高度,以像素计,减去界面特性.如任务栏.
+
+### 八.DOM 对象,控制 HTML 元素
+
+##### 1.认识`DOM`
+
+文档对象模型 DOM(Document Object Model) 定义访问和处理 HTML 文档的标准方法.
+DOM 将 HTML 文档呈现为带有元素、属性和文本的树结构(节点树);
+
+```html
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=gb2312" / >
+<title>DOM</title>
+</head>
+<body>
+    <h2><a href="http:www.imooc.com">javascript DOM</a></h2>
+    <p>对 HTML 元素进行操作,可添加、改变或移除 CSS 样式等</p>
+    <ul>
+        <li>JavaScript</li>
+        <li>DOM</li>
+        <li>CSS</li>
+    </ul>
+</body>
+</html>
+```
+
+**将上面 HTML 代码分解为 DOM 节点层次图**
+
+![](http://img.mukewang.com/5375ca7e0001dd8d04830279.jpg)
+
+**HTML文档可以说由节点构成的集合, DOM 节点有:**
+
+- 元素节点
+    - `<html>`
+    - `<body>`
+    - `<p>`
+- 文本节点
+    - 向用户展示的内容
+    - `<li>...</li>`中的 JavaScript、DOM 和 CSS 等文本
+- 属性节点
+    - 元素属性
+    - `<a>`标签的链接属性 `href="http://www.imooc.com"` 
+
+**节点属性**
+
+![](http://img.mukewang.com/5375c953000117ee05240129.jpg)
+
+**遍历节点树**
+
+![](http://img.mukewang.com/53f17a6400017d2905230219.jpg)
+
+**DOM 操作**
+
+![](http://img.mukewang.com/538d29da000152db05360278.jpg)
+
+
 
 
