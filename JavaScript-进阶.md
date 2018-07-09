@@ -998,6 +998,65 @@ DOM 将 HTML 文档呈现为带有元素、属性和文本的树结构(节点树
 
 ![](http://img.mukewang.com/538d29da000152db05360278.jpg)
 
+##### 2.`getElementsByName()`方法
+'
+返回带有指定名称的节点对象的集合.
+
+```js
+document.getElementsByName(name)
+```
+
+- 因为` name` 属性可能不唯一,所以`getElementsByName()`方法返回的是元素的数组,而不是一个元素.
+- 和数组类似也有` lenght` 属性,可以和访问数组一样的方法来访问,从0开始.
+
+##### 3.`getElementsByTagName()`方法
+
+返回带有指定标签名的节点对象的集合.返回元素的顺序是它们在文档中的顺序.
+
+```js
+document.getElementsByTagName(TagName)
+```
+
+- TagName 是标签的名称,如p, a, img 等标签名
+- 和数组类似.
+
+##### 5.`getAttribute()`方法
+
+通过元素节点的属性名称获取属性的值.
+
+```js
+elementNode.getAttribute(name)
+```
+
+- `elementNode`: 使用 `getElementById()`,`getElementsByTagName()`等方法,获取到元素节点.
+- `name`:要想查询的元素节点的属性名字.
+
+##### 5.`setAttribute`方法
+
+增加一个指定名称和值的新属性,或者把一个现有的属性设定为指定的值
+
+```js
+elementNode.setAttribute(name, value)
+```
+
+##### 6.节点属性
+
+**DOM 节点有三个重要的属性**
+
+- `nodeName` : 节点的名称. *只读* 
+    - 元素节点的`nodeName`与标签名相同
+    - 属性节点的`nodeName`是属性的名称.
+    - 文本节点的`nodeName`永远是`#text `
+    - 文档节点的`nodeName`永远是`#document`
+- `nodeValue` : 节点的值
+    - 元素节点的`nodeValue`是`undefined`后`null`
+    - 文本节点的`nodeValue`是文本自身
+    - 属性节点的`nodeValue`是属性的值. 
+- `nodeType` : 节点的类型
+    - 节点的类型,*只读*.
+
+ 
+
 
 
 
