@@ -1056,6 +1056,170 @@ elementNode.setAttribute(name, value)
     - 节点的类型,*只读*.
 
  
+##### 7.访问子节点 `childNodes`
+
+返回数组.
+
+```js
+elementNode.childNodes
+``` 
+
+```html
+<script type="text/javascript">
+    var x = document.getElementsByTagName("div")[0].childNodes;
+    
+//    遍历每个节点
+
+for(var i=0;i<x.length;i++){
+    document.write(x[i].nodeName);
+}
+    
+</script>
+```
+
+##### 8.访问子节点的第一和最后项
+
+- `firstChild` 属性返回`childNodes`数组的第一个子节点.如果选定的节点没有子节点,返回 NULL
+
+```js
+node.firstChild
+
+// 效果同
+elementNode.childNodes[0]
+```
+
+- `lastChild` 属性返回`childNodes`数组的最后一个子节点.
+
+```js
+node.lastChild
+```
+
+##### 9.访问父节点`parentNode`
+
+获取指定节点的`parentNode`
+
+**注意 : 父节点只能有一个**
+
+```js
+elementNode.parentNode
+```
+
+##### 10.访问兄弟节点
+
+- `nextSibling` 属性可返回某个节点之后紧跟的节点(处于同一个树层级中)
+
+```js
+nodeObject.nextSibling
+```
+
+- `previousSibling`属性可返回某个节点之前紧跟的节点(处于同一树层级中)
+
+```js
+nodeObject.previousSibling
+```
+
+##### 11.插入节点`appendChild()`
+
+在指定节点的最后一个子节点列表之后添加一个新的子节点
+
+```js
+appendChild(newnode)
+```
+
+```html
+// 为 ul 添加一个 li
+
+<body>
+<ul id="test">
+    <li>JavaScript</li>
+    <li>HTML</li>
+</ul>
+
+<script type="text/javascript">
+    var otest = document.getElementById("test");
+    var newcode = document.createElement("li");
+    newcode.innerHTML = "PHP";
+    otest.appentChild(newcode);
+</script>
+
+</body>
+
+```
+
+##### 12.插入节点 `insertBefore()`
+
+在已有的子节点前插入一个新的子节点.
+
+```js
+// newnode: 要插入的新节点
+// node: 指定此节点前插入节点
+insertBefore(newnode, node);
+```
+
+```html
+// 新建一个 li 标签,内容为 PHP.插入到内容为 HTML 的 li 标签前
+
+<body>
+    
+    <ul id="test">
+        <li>JavaScript</li>
+        <li>HTML</li>
+    </ul>
+    
+    <scripte type="text/javascript">
+        var otest = document.getElementById("test");
+        var node = document.getElementsByTagName("li")[1];
+        var newcode = document.createElement("li");
+        newcode.innerHTML = "PHP";
+        otest.insertBefore(newcode, node);
+    </scripte>
+    
+</body>
+
+```
+
+##### 13.删除节点`removeChild()`
+
+从子节点列表中删除某个节点.如果删除成功,此方法可返回被删除的节点,如失败,则返回 NULL.
+
+```js
+nodeObject.removeChild(node)
+```
+
+- 删除该节点的内容,先要获取子节点
+- 然后使用循环遍历每个子节点
+- 使用`removeChild()`删除节点
+
+##### 14.替换元素节点 `replaceChild()`
+
+实现子节点的替换,返回被替换对象的引用.
+
+```js
+node.replaceChild(newnode, oldnew)
+```
+
+##### 15.创建元素节点 `createElement`
+
+该方法可创建元素节点.可以返回一个`Element`对象.
+
+```js
+document.createElement(tagName)
+```
+
+##### 16.创建文本节点 `createTextNode`
+
+该方法创建新的文本节点,返回信创建爱的 Text 节点.
+
+```js
+document.createTextNode(data)
+```
+
+
+##### 17.浏览器窗口可视区域大小
+
+
+
+
 
 
 
